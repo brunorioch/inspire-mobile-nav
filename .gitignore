@@ -3,3 +3,7 @@
 *.log
 .idea/
 .vscode/
+
+# Local environment and build tooling
+.env
+node_modules/

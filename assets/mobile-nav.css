@@ -78,6 +78,30 @@
 	transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
 }
 
+/* Larger tap target (WCAG 2.5.8). The bars are only 16px tall by default, so an
+   invisible area at least 44 x 44px is centred on them. It belongs to the label,
+   so tapping anywhere in it opens the menu, and it doesn't change the layout. */
+.imn-hamburger::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: max(100%, 44px);
+	height: max(100%, 44px);
+	transform: translate(-50%, -50%);
+	border-radius: 4px;
+}
+
+/* Visible keyboard focus (WCAG 2.4.7). Keyboard focus sits on the hidden
+   checkbox, so the ring is drawn round the button's tap area instead. */
+.imn-toggle:focus-visible + .imn-hamburger::before {
+	outline: 2px solid var(--imn-bar);
+	outline-offset: 2px;
+}
+.imn-toggle:checked:focus-visible + .imn-hamburger::before {
+	outline-color: var(--imn-bar-open);
+}
+
 /* Animate the three bars into an X and recolour when open.
    The end bars move by (thickness + gap) so the X stays centred at any size. */
 .imn-toggle:checked + .imn-hamburger .imn-bar {
@@ -186,6 +210,14 @@ html.imn-open body {
 .imn-menu a:focus {
 	color: var(--imn-text-hover);
 	text-decoration: var(--imn-text-decoration);
+}
+
+/* Keyboard focus shows an outline, not only the hover colour, which can be
+   close to the normal text colour (white and light grey by default). */
+.imn-menu a:focus-visible,
+.imn-indicator:focus-visible {
+	outline: 2px solid var(--imn-text);
+	outline-offset: 2px;
 }
 
 /* Rows that have a submenu: link + toggle button share a row, submenu drops below. */

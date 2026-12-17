@@ -4,7 +4,7 @@ Tags: mobile, menu, navigation, hamburger, responsive
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.6
+Stable tag: 1.10.0
 License: GPLv2 or later
 
 A simple, self-contained mobile navigation: a hamburger button and full-screen
@@ -50,9 +50,22 @@ you select.
   breakpoint (or always, if scope is set to "All screen sizes") — so you
   don't end up with two navs on screen at once. Turn it off if that same
   menu location is also used elsewhere on the site, e.g. in a footer menu.
-* Uses jQuery (bundled with WordPress). No external dependencies.
+* Plain JavaScript on the front end, so it no longer loads jQuery. No
+  external dependencies.
 
 == Changelog ==
+
+= 1.10.0 =
+* Accessibility: the hamburger now shows a visible focus ring for keyboard
+  users (WCAG 2.4.7).
+* Accessibility: the hamburger's tap area is at least 44 x 44px, without
+  changing how it looks or the header layout (WCAG 2.5.8).
+* Accessibility: menu links and submenu buttons show an outline on keyboard
+  focus, not only a colour change.
+* Accessibility: each submenu button is named after its section, e.g. "About
+  submenu", and the text can be translated.
+* The front-end script no longer needs jQuery, so pages using the menu don't
+  load it just for this.
 
 = 1.9.6 =
 * Sites upgrading from 1.1.0 keep their menu link colour on hover instead

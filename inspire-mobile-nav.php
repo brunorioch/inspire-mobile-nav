@@ -3,7 +3,7 @@
  * Plugin Name:       INSPIRE Mobile Nav
  * Plugin URI:        https://inspiredm.co.uk
  * Description:        A simple, self-contained mobile navigation: a hamburger button and full-screen overlay menu you drop in with a shortcode. Placement, colours, toggle icons, overlay tint and open animation are all set from one settings page. Leaves your theme untouched.
- * Version:           1.9.6
+ * Version:           1.10.0
  * Requires at least: 5.5
  * Tested up to:      7.1
  * Requires PHP:      7.4
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'IMN_VERSION', '1.9.6' );
+define( 'IMN_VERSION', '1.10.0' );
 define( 'IMN_URL', plugin_dir_url( __FILE__ ) );
 define( 'IMN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IMN_OPTION', 'imn_settings' );
@@ -341,7 +341,18 @@ function imn_font_family_css( $slug ) {
 
 function imn_register_assets() {
 	wp_register_style( 'inspire-mobile-nav', IMN_URL . 'assets/mobile-nav.css', array(), IMN_VERSION );
-	wp_register_script( 'inspire-mobile-nav', IMN_URL . 'assets/mobile-nav.js', array( 'jquery' ), IMN_VERSION, true );
+	wp_register_script( 'inspire-mobile-nav', IMN_URL . 'assets/mobile-nav.js', array(), IMN_VERSION, true );
+	wp_add_inline_script(
+		'inspire-mobile-nav',
+		'window.imnI18n = ' . wp_json_encode(
+			array(
+				/* translators: %s: the menu item's name, e.g. "About". Read out by screen readers for the button that opens its submenu. */
+				'submenu'         => __( '%s submenu', 'inspire-mobile-nav' ),
+				'submenuFallback' => __( 'Submenu', 'inspire-mobile-nav' ),
+			)
+		) . ';',
+		'before'
+	);
 
 	$s = imn_get_settings();
 	// In "mobile" scope, hide the hamburger and overlay above the breakpoint.

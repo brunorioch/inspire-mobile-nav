@@ -7,3 +7,4 @@
 # Local environment and build tooling
 .env
 node_modules/
+Claude outputs/

@@ -4,3 +4,4 @@
 /.secure-build-ignore export-ignore
 /.gitattributes export-ignore
 /release.sh export-ignore
+/.gitignore export-ignore
